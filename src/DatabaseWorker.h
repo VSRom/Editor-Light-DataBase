@@ -8,7 +8,6 @@
 #include <QMap>
 #include <QHash>
 #include <memory>
-#include <utility>
 
 #include "TableRepository.h"
 #include "vsc/i_connection.h"

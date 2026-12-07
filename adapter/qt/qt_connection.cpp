@@ -8,9 +8,7 @@
 #include <QSqlRecord>
 #include <QSqlField>
 #include <QMetaType>
-#include <span>
 #include <string_view>
-#include <cstdint>
 #include <QSqlIndex>
 #include <QSqlDriver>
 

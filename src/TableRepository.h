@@ -7,7 +7,6 @@
 #include <QVariant>
 #include <QList>
 #include <QHash>
-#include <memory>
 #include <expected>
 
 #include "vsc/connection_params.h"

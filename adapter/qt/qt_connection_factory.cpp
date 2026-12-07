@@ -7,7 +7,6 @@
 #include <QSqlError>
 #include <QUuid>
 
-#include <cstddef>
 #include <utility>
 
 namespace {

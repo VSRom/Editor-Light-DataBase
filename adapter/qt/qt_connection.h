@@ -6,7 +6,6 @@
 #include <QSqlDatabase>
 #include <QString>
 #include <QVariant>
-#include <utility>
 #include <string_view>
 
 namespace vsc::qt {

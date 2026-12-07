@@ -6,7 +6,6 @@
 #include <QStandardPaths>
 #include <QDir>
 #include <QSqlDatabase>
-#include <cstddef>
 
 static const QStringList kDbDisplayNames = { "SQLite", "MySQL", "PostgreSQL", "Access", "Oracle" };
 

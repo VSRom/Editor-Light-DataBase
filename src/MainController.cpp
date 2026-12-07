@@ -266,7 +266,7 @@ void MainController::reloadCurrentPage() {
 
     QStringList sc;
 
-    for (const QVariant& v : columns_)
+    for (const QVariant& v : std::as_const(columns_))
         sc << v.toMap().value("name").toString();
 
     const quint64 id = startRequest(SelectPage, currentTable_);
