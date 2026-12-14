@@ -324,7 +324,7 @@ void MainController::dropTable(const QString& name) {
 
 void MainController::updateCellRequested(int row, int col) {
     if (tableModel_->pkColumn() < 0) {
-        emit showError(tr("The table has no primary key; editing is unavailable"));
+        emit showError(tr("Editing and deletion require a single-column primary key"));
         return;
     }
 
@@ -343,7 +343,7 @@ void MainController::updateCellRequested(int row, int col) {
 
 void MainController::deleteSelectedRowsRequested() {
     if (tableModel_->pkColumn() < 0) {
-        emit showError(tr("The table has no primary key; editing is unavailable"));
+        emit showError(tr("Editing and deletion require a single-column primary key"));
         return;
     }
 
@@ -748,24 +748,29 @@ void MainController::onColumnsLoaded(quint64 requestId, const QString& tableName
                 };
 
             int pk = -1;
+            int pkCount = 0;
 
-            for (int i = 0; i < cols.size(); ++i)
+            for (int i = 0; i < cols.size(); ++i) {
                 if (cols[i].isPrimaryKey) {
                     pk = i;
-                    break;
+                    ++pkCount;
                 }
+            }
+
+            if (pkCount != 1)
+                pk = -1;
+
             tableModel_->setColumnsMeta(columns_, pk);
+
             filtersModel_->setColumnNames([&] {
-                QStringList n;
-
+                QStringList names;
                 for (const auto& c : cols)
-                    n << c.name;
-                return n; }());
-
-
+                    names << c.name;
+                return names;
+            }());
 
             emit columnsChanged();
-        }
+
         const bool needReload = r.kind == RefreshColumnsAfterDdl && tableName == currentTable_;
         pending_.erase(it);
 
@@ -774,6 +779,7 @@ void MainController::onColumnsLoaded(quint64 requestId, const QString& tableName
 
         return;
     }
+
     if (r.kind == AddRow) {
         pending_.erase(it);
 
@@ -789,6 +795,7 @@ void MainController::onColumnsLoaded(quint64 requestId, const QString& tableName
         emit openAddRowDialog(cl);
         return;
     }
+
     if (r.kind == MergeTables) {
         QVariantMap per = r.collected;
 
