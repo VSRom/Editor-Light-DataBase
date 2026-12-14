@@ -770,6 +770,7 @@ void MainController::onColumnsLoaded(quint64 requestId, const QString& tableName
             }());
 
             emit columnsChanged();
+        }
 
         const bool needReload = r.kind == RefreshColumnsAfterDdl && tableName == currentTable_;
         pending_.erase(it);
