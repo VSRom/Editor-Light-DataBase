@@ -4,6 +4,7 @@
 #include <QTimer>
 #include <QSettings>
 #include <QCoreApplication>
+#include <algorithm>
 
 #include "MainController.h"
 #include "DatabaseWorker.h"
@@ -46,6 +47,18 @@ MainController::~MainController() {
 int MainController::totalPages() const {
     int t = (totalRows_ + pageSize_ - 1) / pageSize_;
     return t <= 0 ? 1 : t;
+}
+
+void MainController::setPageSize(int size) {
+    size = std::clamp(size, 1, 500);
+    if (pageSize_ == size)
+        return;
+
+    const int firstRow = currentPage_ * pageSize_;
+    pageSize_ = size;
+    currentPage_ = firstRow / pageSize_;
+    emit pageInfoChanged();
+    reloadCurrentPage();
 }
 
 quint64 MainController::startRequest(Kind k, const QString& table, const QStringList& expected, const QVariantMap& payload) {
@@ -269,6 +282,12 @@ void MainController::reloadCurrentPage() {
     for (const QVariant& v : std::as_const(columns_))
         sc << v.toMap().value("name").toString();
 
+    for (auto it = pending_.begin(); it != pending_.end();) {
+        if (it->kind == SelectPage)
+            it = pending_.erase(it);
+        else
+            ++it;
+    }
     const quint64 id = startRequest(SelectPage, currentTable_);
 
     QMetaObject::invokeMethod(worker_, "selectTable", Qt::QueuedConnection,

@@ -33,6 +33,8 @@ ApplicationWindow {
         id: pageLoader
 
         anchors.centerIn: parent
+        width: app.connected ? parent.width : (item ? item.implicitWidth : 0)
+        height: app.connected ? parent.height : (item ? item.implicitHeight : 0)
         sourceComponent: app.connected ? mainComponent : connectionComponent
 
 

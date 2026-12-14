@@ -53,7 +53,7 @@ Item {
                 ThemedLabel {
                     text:             qsTr("Empty for now, waiting ConsoleSQL")
                     Layout.fillWidth: true
-                    anchors.centerIn: Overlay.overlay
+                    anchors.centerIn: parent
                     font.pointSize:   32
                 }
             }
@@ -64,7 +64,7 @@ Item {
                 ThemedLabel {
                     text:             qsTr("Empty for now, waiting Services")
                     Layout.fillWidth: true
-                    anchors.centerIn: Overlay.overlay
+                    anchors.centerIn: parent
                     font.pointSize:   32
                 }
             }

@@ -30,7 +30,7 @@ class MainController : public QObject {
         Q_PROPERTY(int              currentPage READ currentPage NOTIFY pageInfoChanged)
         Q_PROPERTY(int              totalPages  READ totalPages  NOTIFY pageInfoChanged)
         Q_PROPERTY(int              totalRows   READ totalRows   NOTIFY pageInfoChanged)
-        Q_PROPERTY(int              pageSize    READ pageSize    CONSTANT)
+        Q_PROPERTY(int              pageSize    READ pageSize    WRITE setPageSize NOTIFY pageInfoChanged)
         Q_PROPERTY(bool             canPrev READ canPrev NOTIFY pageInfoChanged)
         Q_PROPERTY(bool             canNext READ canNext NOTIFY pageInfoChanged)
         Q_PROPERTY(bool             busy READ busy NOTIFY busyChanged)
@@ -72,6 +72,7 @@ public:
 public slots:
     void setCurrentTable(const QString& v);
     void setSearchText(const QString& v);
+    void setPageSize(int size);
     void setBusy(bool v);
 
 public:

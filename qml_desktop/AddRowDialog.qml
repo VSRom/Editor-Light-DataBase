@@ -8,7 +8,7 @@ Popup {
     id: control
 
     property var columns: []
-    readonly property var formColumns: columns.filter(function(c){ return !c.isPrimaryKey })
+    readonly property var formColumns: columns
 
     modal: true
     focus: true
@@ -42,8 +42,10 @@ Popup {
                 spacing: 6
 
                 Repeater {
+                    id: fields
                     model: control.formColumns
                     delegate: RowLayout {
+                        property alias value: val.text
                         spacing: 6
                         ThemedLabel {
                             Layout.preferredWidth: 140
@@ -54,7 +56,7 @@ Popup {
                         ThemedTextField {
                             id: val
                             Layout.fillWidth: true
-                            placeholderText: modelData.type
+                            placeholderText: modelData.isPrimaryKey ? qsTr("%1 (optional if generated)").arg(modelData.type) : modelData.type
                         }
 
                         Component.onDestruction: {}
@@ -84,11 +86,11 @@ Popup {
     function submit() {
         var map = {}
 
-        for (var i = 0; i < col.children.length; ++i) {
-            var row = col.children[i]
-            var field = row.children[1]
-
-            map[control.formColumns[i].name] = field.text
+        for (var i = 0; i < fields.count; ++i) {
+            var column = control.formColumns[i]
+            var value = fields.itemAt(i).value
+            if (!column.isPrimaryKey || value.length > 0)
+                map[column.name] = value
         }
 
         MainController.addRowFromDraft(map)

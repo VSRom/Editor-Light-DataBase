@@ -10,16 +10,88 @@ Item {
     property var mainController: MainController
     property string pendingRenameOld: ""
     property string pendingAddColName: ""
+    property bool notesVisible: false
 
     RowLayout {
         anchors.fill: parent
-        anchors.margins: 20
-        spacing: 10
+        anchors.margins: 16
+        spacing: 16
+
+        ColumnLayout {
+            Layout.preferredWidth: 240
+            Layout.minimumWidth: 190
+            Layout.maximumWidth: 300
+            Layout.fillHeight: true
+            spacing: 10
+
+            ThemedLabel {
+                text: qsTr("Tables")
+                font.bold: true
+                font.pointSize: 13
+            }
+
+            TableList {
+                id: tableList
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+            }
+
+            ThemedLabel {
+                Layout.fillWidth: true
+                text: qsTr("Ctrl + click to select multiple tables")
+                color: Theme.placeholder
+                wrapMode: Text.WordWrap
+            }
+
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 2
+                columnSpacing: 6
+                rowSpacing: 6
+                ThemedButton {
+                    Layout.fillWidth: true
+                    text: qsTr("Create")
+                    onClicked: mainController.requestCreateTable()
+                }
+                ThemedButton {
+                    Layout.fillWidth: true
+                    text: qsTr("Merge")
+                    onClicked: mainController.requestMergeTables(tableList.selectedNames())
+                }
+                ThemedButton {
+                    Layout.fillWidth: true
+                    text: qsTr("Rename")
+                    onClicked: root.startRename(tableList.currentName)
+                }
+                ThemedButton {
+                    Layout.fillWidth: true
+                    text: qsTr("Delete")
+                    danger: true
+                    onClicked: root.startDrop(tableList.currentName)
+                }
+            }
+        }
 
         ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 4
+            Layout.minimumWidth: 300
+            spacing: 10
+
+            RowLayout {
+                Layout.fillWidth: true
+                ThemedLabel {
+                    Layout.fillWidth: true
+                    text: mainController.currentTable || qsTr("Select a table")
+                    font.bold: true
+                    font.pointSize: 13
+                    elide: Text.ElideRight
+                }
+                ThemedButton {
+                    text: root.notesVisible ? qsTr("Hide notes") : qsTr("Show notes")
+                    onClicked: root.notesVisible = !root.notesVisible
+                }
+            }
 
             RowLayout {
                 ThemedTextField {
@@ -73,40 +145,17 @@ Item {
         }
 
         ColumnLayout {
-            Layout.preferredWidth: 360
-            spacing: 8
-
-            GridLayout {
-                columns: 2
-                ThemedButton {
-                    text: qsTr("Merge\ntables")
-                    onClicked: mainController.requestMergeTables(tableList.selectedNames())
-                }
-
-                ThemedButton {
-                    text: qsTr("Create\ntable")
-                    onClicked: mainController.requestCreateTable()
-                }
-
-                ThemedButton {
-                    text: qsTr("Rename\ntable")
-                    onClicked: root.startRename(tableList.currentName)
-                }
-
-                ThemedButton {
-                    text: qsTr("Delete\ntable")
-                    onClicked: root.startDrop(tableList.currentName)
-                }
+            visible: root.notesVisible
+            Layout.preferredWidth: 300
+            Layout.fillHeight: true
+            ThemedLabel {
+                text: qsTr("Notes")
+                font.bold: true
+                font.pointSize: 13
             }
-
             Notepad {
-                Layout.preferredHeight: 220
-            }
-
-            TableList {
-                id: tableList
-                Layout.fillHeight: true
                 Layout.fillWidth: true
+                Layout.fillHeight: true
             }
         }
     }
@@ -225,7 +274,7 @@ InputPopup    {
         }
     }
 }
-    
+
     InputPopup {
         id: renameInput
 

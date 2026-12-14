@@ -188,7 +188,8 @@ void TableDataModel::selectOnly(int row) {
     for (int i = 0; i < selected_.size(); ++i)
         selected_[i] = (i == row);
 
-    emit dataChanged(index(0, 0), index(selected_.size() - 1, 0), { SelectedRole });
+    if (!headers_.isEmpty())
+        emit dataChanged(index(0, 0), index(selected_.size() - 1, headers_.size() - 1), { SelectedRole });
 }
 
 void TableDataModel::toggleSelected(int row) {
@@ -197,7 +198,8 @@ void TableDataModel::toggleSelected(int row) {
 
     selected_[row] = !selected_[row];
 
-    emit dataChanged(index(row, 0), index(row, 0), { SelectedRole });
+    if (!headers_.isEmpty())
+        emit dataChanged(index(row, 0), index(row, headers_.size() - 1), { SelectedRole });
 }
 
 void TableDataModel::clearSelection() {
@@ -206,7 +208,8 @@ void TableDataModel::clearSelection() {
 
     selected_.fill(false);
 
-    emit dataChanged(index(0, 0), index(selected_.size() - 1, 0), { SelectedRole });
+    if (!headers_.isEmpty())
+        emit dataChanged(index(0, 0), index(selected_.size() - 1, headers_.size() - 1), { SelectedRole });
 }
 
 QVariantList TableDataModel::selectedRowIds() const {
